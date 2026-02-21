@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   DIGITAL LIVESTOCK PEDIGREE REGISTRY
+   Design System – Agricultural / Institutional
+   All colors MUST be HSL.
+   ============================================= */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 42 20% 96%;
+    --foreground: 30 15% 18%;
+
+    --card: 40 25% 98%;
+    --card-foreground: 30 15% 18%;
+
+    --popover: 40 25% 98%;
+    --popover-foreground: 30 15% 18%;
+
+    /* Primary: natural pasture green */
+    --primary: 122 32% 30%;
+    --primary-foreground: 42 30% 96%;
+
+    /* Secondary: earthy soil tone */
+    --secondary: 32 28% 85%;
+    --secondary-foreground: 30 20% 25%;
+
+    /* Muted: soft warm gray */
+    --muted: 38 15% 90%;
+    --muted-foreground: 30 10% 48%;
+
+    /* Accent: muted institutional blue */
+    --accent: 210 30% 88%;
+    --accent-foreground: 210 35% 28%;
+
+    /* Destructive */
+    --destructive: 0 68% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 38 18% 80%;
+    --input: 38 18% 80%;
+    --ring: 122 32% 30%;
+
+    --radius: 0.375rem;
+
+    /* Sidebar */
+    --sidebar-background: 122 22% 18%;
+    --sidebar-foreground: 42 30% 90%;
+    --sidebar-primary: 122 32% 40%;
+    --sidebar-primary-foreground: 42 30% 96%;
+    --sidebar-accent: 122 18% 25%;
+    --sidebar-accent-foreground: 42 30% 90%;
+    --sidebar-border: 122 18% 22%;
+    --sidebar-ring: 122 32% 40%;
+
+    /* Registry-specific semantic tokens */
+    --status-approved: 122 40% 38%;
+    --status-approved-bg: 122 35% 90%;
+    --status-pending: 38 80% 48%;
+    --status-pending-bg: 38 70% 92%;
+    --status-rejected: 0 65% 50%;
+    --status-rejected-bg: 0 60% 93%;
+    --status-suspended: 0 0% 45%;
+    --status-suspended-bg: 0 0% 88%;
+    --status-draft: 210 30% 50%;
+    --status-draft-bg: 210 30% 92%;
+    --status-unverified: 30 60% 50%;
+    --status-unverified-bg: 30 55% 92%;
+
+    /* Trust badge */
+    --trust-verified: 122 32% 30%;
+    --trust-partial: 38 80% 45%;
+    --trust-none: 0 55% 50%;
+
+    /* Table */
+    --table-header-bg: 38 18% 86%;
+    --table-row-even: 42 20% 97%;
+    --table-row-hover: 122 20% 93%;
+
+    /* On-chain / Off-chain indicators */
+    --onchain: 210 55% 42%;
+    --onchain-bg: 210 40% 92%;
+    --offchain: 32 35% 50%;
+    --offchain-bg: 32 30% 92%;
+
+    /* Nav */
+    --nav-height: 3.5rem;
+  }
+
+  .dark {
+    /* Not the focus of this app, but kept for compatibility */
+    --background: 122 20% 9%;
+    --foreground: 42 20% 90%;
+    --card: 122 18% 12%;
+    --card-foreground: 42 20% 90%;
+    --popover: 122 18% 12%;
+    --popover-foreground: 42 20% 90%;
+    --primary: 122 32% 48%;
+    --primary-foreground: 42 30% 10%;
+    --secondary: 32 18% 22%;
+    --secondary-foreground: 42 20% 85%;
+    --muted: 122 15% 18%;
+    --muted-foreground: 42 12% 55%;
+    --accent: 210 25% 25%;
+    --accent-foreground: 210 30% 80%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 122 15% 22%;
+    --input: 122 15% 22%;
+    --ring: 122 32% 48%;
+    --sidebar-background: 122 25% 10%;
+    --sidebar-foreground: 42 20% 85%;
+    --sidebar-primary: 122 32% 45%;
+    --sidebar-primary-foreground: 42 30% 96%;
+    --sidebar-accent: 122 18% 16%;
+    --sidebar-accent-foreground: 42 20% 85%;
+    --sidebar-border: 122 18% 14%;
+    --sidebar-ring: 122 32% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    color: hsl(var(--foreground));
+  }
+}
+
+/* =============================================
+   REGISTRY COMPONENT STYLES
+   ============================================= */
+@layer components {
+
+  /* Status chips */
+  .status-chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide;
+  }
+  .status-chip-approved {
+    @apply status-chip;
+    background-color: hsl(var(--status-approved-bg));
+    color: hsl(var(--status-approved));
+  }
+  .status-chip-pending {
+    @apply status-chip;
+    background-color: hsl(var(--status-pending-bg));
+    color: hsl(var(--status-pending));
+  }
+  .status-chip-rejected {
+    @apply status-chip;
+    background-color: hsl(var(--status-rejected-bg));
+    color: hsl(var(--status-rejected));
+  }
+  .status-chip-suspended {
+    @apply status-chip;
+    background-color: hsl(var(--status-suspended-bg));
+    color: hsl(var(--status-suspended));
+  }
+  .status-chip-draft {
+    @apply status-chip;
+    background-color: hsl(var(--status-draft-bg));
+    color: hsl(var(--status-draft));
+  }
+  .status-chip-unverified {
+    @apply status-chip;
+    background-color: hsl(var(--status-unverified-bg));
+    color: hsl(var(--status-unverified));
+  }
+
+  /* Registry table */
+  .registry-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .registry-table thead tr {
+    background-color: hsl(var(--table-header-bg));
+  }
+  .registry-table th {
+    @apply text-left px-4 py-2.5 font-semibold text-xs uppercase tracking-wide;
+    color: hsl(var(--muted-foreground));
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .registry-table td {
+    @apply px-4 py-3;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .registry-table tbody tr:nth-child(even) {
+    background-color: hsl(var(--table-row-even));
+  }
+  .registry-table tbody tr:hover {
+    background-color: hsl(var(--table-row-hover));
+    cursor: pointer;
+  }
+
+  /* On-chain / Off-chain badges */
+  .badge-onchain {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+    background-color: hsl(var(--onchain-bg));
+    color: hsl(var(--onchain));
+  }
+  .badge-offchain {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+    background-color: hsl(var(--offchain-bg));
+    color: hsl(var(--offchain));
+  }
+
+  /* Trust badge */
+  .trust-badge-verified {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+    background-color: hsl(var(--status-approved-bg));
+    color: hsl(var(--trust-verified));
+  }
+  .trust-badge-partial {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+    background-color: hsl(var(--status-pending-bg));
+    color: hsl(var(--trust-partial));
+  }
+  .trust-badge-none {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+    background-color: hsl(var(--status-rejected-bg));
+    color: hsl(var(--trust-none));
+  }
+
+  /* Section header */
+  .section-header {
+    @apply flex items-center gap-2 pb-2 mb-4 border-b border-border;
+  }
+
+  /* Card panel */
+  .registry-card {
+    @apply bg-card border border-border rounded-md shadow-sm;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply bg-card border-b border-border px-6 py-4 flex items-center justify-between;
+  }
+
+  /* Sidebar nav item */
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors;
+    color: hsl(var(--sidebar-foreground));
+  }
+  .sidebar-nav-item:hover {
+    background-color: hsl(var(--sidebar-accent));
+  }
+  .sidebar-nav-item.active {
+    background-color: hsl(var(--sidebar-primary));
+    color: hsl(var(--sidebar-primary-foreground));
+    font-weight: 600;
+  }
+
+  /* Timeline */
+  .timeline-item {
+    @apply flex gap-4 pb-6 relative;
+  }
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    @apply absolute left-4 top-8 bottom-0 w-px;
+    background-color: hsl(var(--border));
+  }
+
+  /* Role badge */
+  .role-badge-owner {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded;
+    background-color: hsl(210 30% 88%);
+    color: hsl(210 35% 28%);
+  }
+  .role-badge-farm {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded;
+    background-color: hsl(var(--status-approved-bg));
+    color: hsl(var(--status-approved));
+  }
+  .role-badge-lab {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded;
+    background-color: hsl(38 70% 92%);
+    color: hsl(38 70% 32%);
+  }
+  .role-badge-association {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded;
+    background-color: hsl(0 60% 93%);
+    color: hsl(0 55% 38%);
+  }
+}
